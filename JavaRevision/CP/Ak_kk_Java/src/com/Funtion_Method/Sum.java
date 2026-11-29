@@ -2,17 +2,31 @@ package com.Funtion_Method;
 
 import java.util.Scanner;
 
-public class Sum {
-	public static void main(String args[]) {
+public class Sum
+{
+	public static void main(String args[])
+	{
 
-//		sum1();
-		int ans = sum2();
-		System.out.println("Ans " + ans);
+		// sum1();
+		// int ans = sum2();
+		// System.out.println("Ans " + ans);
+
+		int result = sum3(22, 6);
+		System.out.println(result);
 
 	}
 
-//	return type value
-	static int sum2() {
+	// Return Type with parameter
+	static int sum3(int a, int b)
+	{
+
+		return a + b;
+
+	}
+
+	// return type value
+	static int sum2()
+	{
 		Scanner in = new Scanner(System.in);
 		int num1, num2, sum;
 		System.out.print("Enter number 1: ");
@@ -22,10 +36,10 @@ public class Sum {
 		sum = num1 + num2;
 		return sum;
 	}
-	
-	
-//	no return type
-	static void sum1() {
+
+	// no return type
+	static void sum1()
+	{
 		Scanner in = new Scanner(System.in);
 		int num1, num2, sum;
 		System.out.print("Enter number 1: ");
