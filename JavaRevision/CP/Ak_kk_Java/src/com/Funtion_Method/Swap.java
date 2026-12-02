@@ -17,7 +17,7 @@ public class Swap
 		// swap with method call
 
 		swapping(a, b);
-		System.out.println(a + " " + b);
+		System.out.println(a + " " + b); // a = 22 b= 10
 
 		String name = "Akshat srivastava";
 		changeName(name);
