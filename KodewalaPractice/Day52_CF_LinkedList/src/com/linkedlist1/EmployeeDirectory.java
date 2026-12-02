@@ -21,6 +21,7 @@ class EmployeeDirectory
 	// Find First Occurrence
 	public int findFirstOccurrence(String employeeName)
 	{
+		System.out.println("EmployeeDirectory.findFirstOccurrence()");
 		return employees.indexOf(employeeName);
 	}
 
