@@ -22,6 +22,7 @@ public class Main
 		employees.add(e1);
 		employees.add(e2);
 
-		System.out.println("Total Employees : " + employees.size());
+		System.out.println
+		("Total Employees : " + employees.size());
 	}
 }
