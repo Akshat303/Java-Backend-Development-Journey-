@@ -1,5 +1,6 @@
-
 package code.ObjectClass;
+
+import java.util.Objects;
 
 public class Main_HashCode
 {
@@ -80,16 +81,17 @@ class Student2
 	}
 	// HashCode override
 
-//	@Override
-//	public int hashCode()
-//	{
-//		/*
-//		 *
-//		 * int result = 17; // prime no > 0
-//		 * 
-//		 * result = result * 31 + roll; result = result * 31 + ((name == null) ? 0 :
-//		 * name.hashCode()); return result;
-//		 */
-//
-//	}
+	@Override
+	public int hashCode()
+	{
+
+		// java do internally
+		/*
+		 * int result = 17; // prime no > 0
+		 * 
+		 * result = result * 31 + roll; result = result * 31 + ((name == null) ? 0 :
+		 * name.hashCode()); return result;
+		 */
+		return Objects.hash(name, roll);
+	}
 }
