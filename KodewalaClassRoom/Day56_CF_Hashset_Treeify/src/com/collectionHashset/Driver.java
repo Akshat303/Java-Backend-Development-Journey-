@@ -10,7 +10,7 @@ public class Driver
 
 		String name1 = "Akshat";
 		String name2 = "Akshat";
-		System.out.println(name1.equals(name2));
+//		System.out.println(name1.equals(name2));
 
 		Customer c1 = new Customer("Akshat", "Sri", "ak@gmail.com",121);
 		Customer c2 = new Customer("Ravi", "Kr", "rk@gmail.com",123);
