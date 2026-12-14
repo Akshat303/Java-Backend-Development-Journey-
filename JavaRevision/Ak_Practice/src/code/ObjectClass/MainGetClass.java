@@ -22,11 +22,15 @@ public class MainGetClass
 		System.out.println(st1.hashCode());
 		System.out.println(st2.hashCode());
 
+		System.out.print("InstanceOf --> ");
+		System.out.println(st1 instanceof Student3);
+		System.out.println(st1 instanceof Object);
 	}
 
 }
 
-// Instance operator
+// Instance operator --> Check if an object instance of a class or any of its
+// sub class
 
 class Student3
 {
