@@ -8,11 +8,6 @@ pdf 178  chat gpt part 8
 
 List sublist
 
-
-
-
-
-
 ------------------------------------
 git commands:-
 {
@@ -217,7 +212,8 @@ npm.cmd run dev
 settings/environment-variables
 pending work- notes test Part-c upload krna hai 
 
-
+password change --> 
+node -e "console.log(require('crypto').createHash('sha256').update('NEW_PASSWORD').digest('hex'))"
 
 ------------------------------------------
 

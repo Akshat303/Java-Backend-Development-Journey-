@@ -25,6 +25,12 @@ public class Driver
 		map.put("TN", "Chennai");
 		map.put("TS", "Hyderabad");
 		map.put("WB", "Kolkata");
+		// map.put("WB", "Kolkata2");
+		map.put("PB", "CG");
+		map.put("HR", "CG");
+
+		System.out.println(map);
+		System.out.println(map.size());
 
 	}
 
