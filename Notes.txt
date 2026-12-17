@@ -8,6 +8,20 @@ pdf 178  chat gpt part 8
 
 List sublist
 
+===================
+website for pdf mcq-->https://app.mindgrasp.ai/dashboard/cc5bf94b-18a8-4813-a028-13b42c8ba877
+my project
+
+npm.cmd run dev
+
+settings/environment-variables
+pending work- notes test Part-c upload krna hai 
+
+password change --> 
+node -e "console.log(require('crypto').createHash('sha256').update('NEW_PASSWORD').digest('hex'))"
+
+line no 12
+A:\java-backend\java-learning-frontend\src\pages\ClassRecordingsPage.jsx
 ------------------------------------
 git commands:-
 {
@@ -203,17 +217,6 @@ video day
 35
 
 34 35 due class 
-===================
-website for pdf mcq-->https://app.mindgrasp.ai/dashboard/cc5bf94b-18a8-4813-a028-13b42c8ba877
-my project
-
-npm.cmd run dev
-
-settings/environment-variables
-pending work- notes test Part-c upload krna hai 
-
-password change --> 
-node -e "console.log(require('crypto').createHash('sha256').update('NEW_PASSWORD').digest('hex'))"
 
 ------------------------------------------
 

@@ -1,11 +1,11 @@
-🌐 Essential GitHub Commands Every DevOps Engineer Should Know
+🌐 Essential GitHub Commands Every Developer Should Know
 1. git init
 🛠️ Description: Initializes a new Git repository in the current directory.
 
 2. git clone [url]
 🛠️ Description: Clones a repository into a new directory.
 
-3. git add [file]
+3. git add [file] / git add .
 🛠️ Description: Adds a file or changes in a file to the staging area.
 
 4. git commit -m "[message]"
