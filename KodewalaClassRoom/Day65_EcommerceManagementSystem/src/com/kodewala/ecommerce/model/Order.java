@@ -1,9 +1,8 @@
-
 package com.kodewala.ecommerce.model;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList; // Cart items ki separate list banane ke liye.
-import java.util.List;     //  Multiple CartItem objects ko represent karne ke liye.
+import java.util.List; //  Multiple CartItem objects ko represent karne ke liye.
 
 public class Order
 {
@@ -28,7 +27,7 @@ public class Order
 		{
 			this.orderId = orderId;
 			this.customerId = customerId;
-			this.cartItems = copyCartItems(cartItems);
+			this.cartItems = copyCartItems(cartItems); // NullPointerException --> cart->Null
 			this.totalAmount = totalAmount;
 			this.orderStatus = OrderStatus.PLACED;
 			this.orderDate = LocalDateTime.now();
@@ -38,16 +37,17 @@ public class Order
 	private static List<CartItem> copyCartItems(List<CartItem> items)
 	{
 		List<CartItem> copiedItems = new ArrayList<>();
-
+		
 		for (CartItem item : items)
 		{
 			CartItem copiedItem = new CartItem(
-					item.getProductId(), item.getProductName(), item.getPrice(), item.getQuantity()
+					item.getProductId(), 
+					item.getProductName(), 
+					item.getPrice(), 
+					item.getQuantity()
 			);
-
 			copiedItems.add(copiedItem);
 		}
-
 		return copiedItems;
 	}
 
