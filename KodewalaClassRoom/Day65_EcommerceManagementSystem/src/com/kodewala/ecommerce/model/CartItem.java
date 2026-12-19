@@ -5,13 +5,13 @@ public class CartItem
 {
 
 	// Product details
-	private final int productId;
+	private final String productId;
 	private String productName;
 	private double price;
 	private int quantity;
 
 	// Initializes cart item details
-	public CartItem(int productId, String productName, double price, int quantity)
+	public CartItem(String productId, String productName, double price, int quantity)
 		{
 
 			this.productId = productId;
@@ -21,7 +21,7 @@ public class CartItem
 		}
 
 	// Returns the product ID
-	public int getProductId()
+	public String getProductId()
 	{
 		return productId;
 	}

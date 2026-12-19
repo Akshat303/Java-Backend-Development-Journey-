@@ -5,44 +5,52 @@ import java.util.List;
 
 import com.kodewala.ecommerce.model.Product;
 
-public class ProductRepository {
+public class ProductRepository
+{
 
-    // Stores all products in memory
-    private final List<Product> products = new ArrayList<>();
+	// Stores all products in memory
+	private final List<Product> products = new ArrayList<>();
 
-    // Adds a new product
-    public void addProduct(Product product) {
-        products.add(product);
-    }
+	// Adds a new product
+	public void addProduct(Product product)
+	{
+		products.add(product);
+	}
 
-    // Returns all products
-    public List<Product> getAllProducts() {
-        return new ArrayList<>(products);
-    }
+	// Returns all products
+	public List<Product> getAllProducts()
+	{
+		return new ArrayList<>(products);
+	}
 
-    // Finds a product by ID
-    public Product findById(int productId) {
+	// Finds a product by ID
+	public Product findById(String productId)
+	{
 
-        for (Product product : products) {
+		for (Product product : products)
+		{
 
-            if (product.getProductId() == productId) {
-                return product;
-            }
-        }
+			if (product.getProductId().equalsIgnoreCase(productId.trim()))
+			{
+				return product;
+			}
+		}
 
-        return null;
-    }
+		return null;
+	}
 
-    // Deletes a product by ID
-    public boolean deleteProduct(int productId) {
+	// Deletes a product by ID
+	public boolean deleteProduct(String productId)
+	{
 
-        Product product = findById(productId);
+		Product product = findById(productId);
 
-        if (product != null) {
-            products.remove(product);
-            return true;
-        }
+		if (product != null)
+		{
+			products.remove(product);
+			return true;
+		}
 
-        return false;
-    }
+		return false;
+	}
 }

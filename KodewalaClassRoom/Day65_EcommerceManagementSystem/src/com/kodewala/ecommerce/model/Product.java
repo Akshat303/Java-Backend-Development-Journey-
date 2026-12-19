@@ -5,7 +5,7 @@ public class Product
 {
 
 	// Product attributes
-	private final int productId; // Cannot be changed after initialization.
+	private final String productId; // Cannot be changed after initialization.
 	private String productName;
 	private String category;
 	private double price;
@@ -13,7 +13,7 @@ public class Product
 	private String brand;
 
 	// Initializes product details
-	public Product(int productId, String productName, String category, double price, int quantity, String brand)
+	public Product(String productId, String productName, String category, double price, int quantity, String brand)
 		{
 
 			this.productId = productId;
@@ -25,7 +25,7 @@ public class Product
 		}
 
 	// Returns the product ID
-	public int getProductId()
+	public String getProductId()
 	{
 		return productId;
 	}

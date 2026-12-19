@@ -14,47 +14,63 @@ public class ProductService
 	// Repository reference
 	private final ProductRepository productRepository;
 
+	// Generates unique product IDs
+	private int nextProductId = 101;
+
 	// Initializes ProductRepository
 	public ProductService(ProductRepository productRepository)
 		{
 			this.productRepository = productRepository;
 		}
 
-	// Adds a new product
-	public void addProduct(Product product) throws InvalidQuantityException
+	// Generates product ID using product name
+	private String generateProductId(String productName)
 	{
 
-		if (product.getPrice() <= 0)
-		{
-			throw new IllegalArgumentException("Product price must be greater than zero.");
-		}
+		String cleanName = productName.trim().replaceAll("\\s+", "");
 
-		if (product.getQuantity() <= 0)
-		{
-			throw new InvalidQuantityException("Product quantity must be greater than zero.");
-		}
+		String prefix = cleanName.substring(0, Math.min(3, cleanName.length())).toUpperCase();
 
-		if (product.getProductName() == null || product.getProductName().trim().isEmpty())
+		return prefix + nextProductId++;
+	}
+
+	// Adds a new product
+	public Product addProduct(String productName, String category, double price, int quantity, String brand)
+			throws InvalidQuantityException
+	{
+
+		if (productName == null || productName.trim().isEmpty())
 		{
 			throw new IllegalArgumentException("Product name cannot be empty.");
 		}
 
-		if (product.getCategory() == null || product.getCategory().trim().isEmpty())
+		if (category == null || category.trim().isEmpty())
 		{
 			throw new IllegalArgumentException("Product category cannot be empty.");
 		}
 
-		if (product.getBrand() == null || product.getBrand().trim().isEmpty())
+		if (brand == null || brand.trim().isEmpty())
 		{
 			throw new IllegalArgumentException("Product brand cannot be empty.");
 		}
 
-		if (productRepository.findById(product.getProductId()) != null)
+		if (price <= 0)
 		{
-			throw new IllegalArgumentException("Product ID already exists.");
+			throw new IllegalArgumentException("Product price must be greater than zero.");
 		}
 
+		if (quantity <= 0)
+		{
+			throw new InvalidQuantityException("Product quantity must be greater than zero.");
+		}
+
+		String productId = generateProductId(productName);
+
+		Product product = new Product(productId, productName, category, price, quantity, brand);
+
 		productRepository.addProduct(product);
+
+		return product;
 	}
 
 	// Returns all products
@@ -64,7 +80,7 @@ public class ProductService
 	}
 
 	// Searches product by ID
-	public Product searchProductById(int productId) throws ProductNotFoundException
+	public Product searchProductById(String productId) throws ProductNotFoundException
 	{
 
 		Product product = productRepository.findById(productId);
@@ -83,11 +99,17 @@ public class ProductService
 
 		List<Product> matchedProducts = new ArrayList<>();
 
+		if (productName == null || productName.trim().isEmpty())
+		{
+			return matchedProducts;
+		}
+
 		for (Product product : productRepository.getAllProducts())
 		{
 
-			if (product.getProductName().equalsIgnoreCase(productName))
+			if (product.getProductName().toLowerCase().contains(productName.trim().toLowerCase()))
 			{
+
 				matchedProducts.add(product);
 			}
 		}
@@ -101,10 +123,15 @@ public class ProductService
 
 		List<Product> matchedProducts = new ArrayList<>();
 
+		if (category == null || category.trim().isEmpty())
+		{
+			return matchedProducts;
+		}
+
 		for (Product product : productRepository.getAllProducts())
 		{
 
-			if (product.getCategory().equalsIgnoreCase(category))
+			if (product.getCategory().equalsIgnoreCase(category.trim()))
 			{
 				matchedProducts.add(product);
 			}
@@ -114,7 +141,7 @@ public class ProductService
 	}
 
 	// Updates product price
-	public void updateProductPrice(int productId, double newPrice) throws ProductNotFoundException
+	public void updateProductPrice(String productId, double newPrice) throws ProductNotFoundException
 	{
 
 		if (newPrice <= 0)
@@ -127,7 +154,7 @@ public class ProductService
 	}
 
 	// Updates product quantity
-	public void updateProductQuantity(int productId, int newQuantity)
+	public void updateProductQuantity(String productId, int newQuantity)
 			throws ProductNotFoundException, InvalidQuantityException
 	{
 
@@ -141,7 +168,7 @@ public class ProductService
 	}
 
 	// Deletes a product
-	public void deleteProduct(int productId) throws ProductNotFoundException
+	public void deleteProduct(String productId) throws ProductNotFoundException
 	{
 
 		Product product = searchProductById(productId);
