@@ -1,19 +1,21 @@
+
 package com.kodewala.ecommerce.model;
 
 public class Product
 {
 
 	// Product attributes
-	private final int productId; // Product ID cannot be changed after object creation.
+	private final int productId; // Cannot be changed after initialization.
 	private String productName;
 	private String category;
 	private double price;
 	private int quantity;
 	private String brand;
 
-	// Constructor
+	// Initializes product details
 	public Product(int productId, String productName, String category, double price, int quantity, String brand)
 		{
+
 			this.productId = productId;
 			this.productName = productName;
 			this.category = category;
@@ -22,113 +24,77 @@ public class Product
 			this.brand = brand;
 		}
 
-	// Getter 
+	// Returns the product ID
+	public int getProductId()
+	{
+		return productId;
+	}
 
-	/**
-	 * @return the productId
-	 * 
-	 * no setter for productId
-	 * b/c no modification of the product ID after initialization.
-	 */
-
-	// public int getProductId()
-	// {
-	// return productId;
-	// }
-
-	/**
-	 * @return the productName
-	 */
+	// Returns the product name
 	public String getProductName()
 	{
 		return productName;
 	}
 
-	/**
-	 * @return the category
-	 */
+	// Returns the product category
 	public String getCategory()
 	{
 		return category;
 	}
 
-	/**
-	 * @return the price
-	 */
+	// Returns the product price
 	public double getPrice()
 	{
 		return price;
 	}
 
-	/**
-	 * @return the Quantity
-	 */
+	// Returns the available quantity
 	public int getQuantity()
 	{
 		return quantity;
 	}
-	
-//	Setter
 
-	/**
-	 * @return the brand
-	 */
+	// Returns the product brand
 	public String getBrand()
 	{
 		return brand;
 	}
 
-	/**
-	 * @param productName the productName to set
-	 */
+	// Updates the product name
 	public void setProductName(String productName)
 	{
 		this.productName = productName;
 	}
 
-	/**
-	 * @param category the category to set
-	 */
+	// Updates the product category
 	public void setCategory(String category)
 	{
 		this.category = category;
 	}
 
-	/**
-	 * @param price the price to set
-	 */
+	// Updates the product price
 	public void setPrice(double price)
 	{
 		this.price = price;
 	}
 
-	/**
-	 * @param quanity the quantity to set
-	 */
+	// Updates the available quantity
 	public void setQuantity(int quantity)
 	{
 		this.quantity = quantity;
 	}
 
-	/**
-	 * @param brand the brand to set
-	 */
+	// Updates the product brand
 	public void setBrand(String brand)
 	{
 		this.brand = brand;
 	}
 
-	// String representation of Product object
+	// Returns product details
 	@Override
 	public String toString()
 	{
-		return 
-				"Product ID: " + productId + 
-				", Name: " + productName + 
-				", Category: " + category + 
-				", Price: " + price + 
-				", Quantity: " + quantity + 
-				", Brand: " + brand;
+		return "Product ID: " + productId + ", Name: " + productName + ", Category: " + category + ", Price: " + price
+				+ ", Quantity: " + quantity + ", Brand: " + brand;
 	}
-
 }
