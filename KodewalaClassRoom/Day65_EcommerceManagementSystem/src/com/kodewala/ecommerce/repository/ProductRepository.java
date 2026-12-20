@@ -53,4 +53,27 @@ public class ProductRepository
 
 		return false;
 	}
+
+	// Finds product by name, brand and category
+	// --> Duplicate product check
+	// Same Name + Brand + Category → Duplicate error.
+	// Same Name + Different Brand → Allowed.
+	// Different Name + Same Brand → Allowed.
+	public Product findByNameAndBrandAndCategory(String productName, String brand, String category)
+	{
+
+		for (Product product : products)
+		{
+
+			if (product.getProductName().equalsIgnoreCase(productName.trim())
+					&& product.getBrand().equalsIgnoreCase(brand.trim())
+					&& product.getCategory().equalsIgnoreCase(category.trim()))
+			{
+
+				return product;
+			}
+		}
+
+		return null;
+	}
 }

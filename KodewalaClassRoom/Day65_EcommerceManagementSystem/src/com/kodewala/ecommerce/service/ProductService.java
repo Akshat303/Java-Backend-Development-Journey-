@@ -26,7 +26,6 @@ public class ProductService
 	// Generates product ID using product name
 	private String generateProductId(String productName)
 	{
-
 		String cleanName = productName.trim().replaceAll("\\s+", "");
 
 		String prefix = cleanName.substring(0, Math.min(3, cleanName.length())).toUpperCase();
@@ -38,7 +37,6 @@ public class ProductService
 	public Product addProduct(String productName, String category, double price, int quantity, String brand)
 			throws InvalidQuantityException
 	{
-
 		if (productName == null || productName.trim().isEmpty())
 		{
 			throw new IllegalArgumentException("Product name cannot be empty.");
@@ -64,6 +62,17 @@ public class ProductService
 			throw new InvalidQuantityException("Product quantity must be greater than zero.");
 		}
 
+		// Checks duplicate product
+		// Same Name + Brand + Category → Duplicate error.
+		// Same Name + Different Brand → Allowed.
+		// Different Name + Same Brand → Allowed.
+
+		if (productRepository.findByNameAndBrandAndCategory(productName, brand, category) != null)
+		{
+			throw new IllegalArgumentException("This product already exists.");
+		}
+
+		// Generates unique product ID
 		String productId = generateProductId(productName);
 
 		Product product = new Product(productId, productName, category, price, quantity, brand);
@@ -82,7 +91,6 @@ public class ProductService
 	// Searches product by ID
 	public Product searchProductById(String productId) throws ProductNotFoundException
 	{
-
 		Product product = productRepository.findById(productId);
 
 		if (product == null)
@@ -96,7 +104,6 @@ public class ProductService
 	// Searches products by name
 	public List<Product> searchProductByName(String productName)
 	{
-
 		List<Product> matchedProducts = new ArrayList<>();
 
 		if (productName == null || productName.trim().isEmpty())
@@ -106,10 +113,8 @@ public class ProductService
 
 		for (Product product : productRepository.getAllProducts())
 		{
-
 			if (product.getProductName().toLowerCase().contains(productName.trim().toLowerCase()))
 			{
-
 				matchedProducts.add(product);
 			}
 		}
@@ -120,7 +125,6 @@ public class ProductService
 	// Searches products by category
 	public List<Product> searchProductByCategory(String category)
 	{
-
 		List<Product> matchedProducts = new ArrayList<>();
 
 		if (category == null || category.trim().isEmpty())
@@ -130,7 +134,6 @@ public class ProductService
 
 		for (Product product : productRepository.getAllProducts())
 		{
-
 			if (product.getCategory().equalsIgnoreCase(category.trim()))
 			{
 				matchedProducts.add(product);
@@ -143,7 +146,6 @@ public class ProductService
 	// Updates product price
 	public void updateProductPrice(String productId, double newPrice) throws ProductNotFoundException
 	{
-
 		if (newPrice <= 0)
 		{
 			throw new IllegalArgumentException("Product price must be greater than zero.");
@@ -157,7 +159,6 @@ public class ProductService
 	public void updateProductQuantity(String productId, int newQuantity)
 			throws ProductNotFoundException, InvalidQuantityException
 	{
-
 		if (newQuantity < 0)
 		{
 			throw new InvalidQuantityException("Product quantity cannot be negative.");
@@ -170,7 +171,6 @@ public class ProductService
 	// Deletes a product
 	public void deleteProduct(String productId) throws ProductNotFoundException
 	{
-
 		Product product = searchProductById(productId);
 		productRepository.deleteProduct(product.getProductId());
 	}
