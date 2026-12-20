@@ -1,4 +1,3 @@
-
 package com.kodewala.ecommerce.model;
 
 public class Product
@@ -97,4 +96,18 @@ public class Product
 		return "Product ID: " + productId + ", Name: " + productName + ", Category: " + category + ", Price: " + price
 				+ ", Quantity: " + quantity + ", Brand: " + brand;
 	}
+
+	/*
+	 * @Override public boolean equals(Object obj) {
+	 * 
+	 * if (this == obj) { return true; }
+	 * 
+	 * if (obj == null || getClass() != obj.getClass()) { return false; }
+	 * 
+	 * Product product = (Product) obj;
+	 * 
+	 * return productId.equals(product.productId); }
+	 * 
+	 * @Override public int hashCode() { return productId.hashCode(); }
+	 */
 }

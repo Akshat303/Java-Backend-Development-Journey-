@@ -515,20 +515,21 @@ public class EcommerceApplication
 			String email = scanner.nextLine();
 
 			System.out.print("Enter Mobile: ");
-			String mobile;
+			String mobile = scanner.nextLine();
 
-			while (true)
-			{
-				mobile = scanner.nextLine().trim();
-
-				if (mobile.matches("[0-9]{10}"))
-				{
-					break;
-				}
-
-				System.err.println("Invalid mobile number! Please enter exactly 10 digits.");
-				System.out.print("Enter Mobile again: ");
-			}
+			// String mobile;
+			// while (true)
+			// {
+			// mobile = scanner.nextLine().trim();
+			//
+			// if (mobile.matches("[0-9]{10}"))
+			// {
+			// break;
+			// }
+			//
+			// System.err.println("Invalid mobile number! Please enter exactly 10 digits.");
+			// System.out.print("Enter Mobile again: ");
+			// }
 
 			System.out.print("Enter Address: ");
 			String address = scanner.nextLine();
@@ -773,7 +774,7 @@ public class EcommerceApplication
 		}
 	}
 
-	// Cancels customer order
+	// Cancel customer order
 	private static void cancelCustomerOrder(int customerId) throws Exception
 	{
 

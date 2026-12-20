@@ -10,7 +10,7 @@ import com.kodewala.ecommerce.model.Customer;
 public class CustomerRepository
 {
 
-	// Stores customers using customer ID
+	// Store customer using customer ID
 	private final Map<Integer, Customer> customers = new HashMap<>();
 
 	// Adds a new customer
@@ -25,9 +25,41 @@ public class CustomerRepository
 		return new ArrayList<>(customers.values());
 	}
 
-	// Finds a customer by ID
+	// Find customer by ID
 	public Customer findById(int customerId)
 	{
 		return customers.get(customerId);
+	}
+
+	// Finds customer by email
+	public Customer findByEmail(String email)
+	{
+
+		for (Customer customer : customers.values())
+		{
+
+			if (customer.getEmail().equalsIgnoreCase(email.trim()))
+			{
+				return customer;
+			}
+		}
+
+		return null;
+	}
+
+	// Find customer by mobile number
+	public Customer findByMobile(String mobile)
+	{
+
+		for (Customer customer : customers.values())
+		{
+
+			if (customer.getMobile().equals(mobile.trim()))
+			{
+				return customer;
+			}
+		}
+
+		return null;
 	}
 }

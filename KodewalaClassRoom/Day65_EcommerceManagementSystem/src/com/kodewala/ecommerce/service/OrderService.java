@@ -170,7 +170,7 @@ public class OrderService
 		order.setOrderStatus(OrderStatus.CANCELLED);
 	}
 
-	// Updates order status
+	// Update order status
 
 	public void updateOrderStatus(int orderId, OrderStatus newStatus) throws InvalidOrderException
 	{
