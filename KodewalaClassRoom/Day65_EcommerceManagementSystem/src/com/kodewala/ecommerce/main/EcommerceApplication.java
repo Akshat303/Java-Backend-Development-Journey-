@@ -1,4 +1,3 @@
-
 package com.kodewala.ecommerce.main;
 
 import java.util.List;
@@ -102,9 +101,9 @@ public class EcommerceApplication
 
 			productService.addProduct("OnePlus 13", "Electronics", 60000, 12, "OnePlus");
 
-			customerService.registerCustomer("Rahul Sharma", "rahul@gmail.com", "9876543210", "Bhopal");
+			customerService.registerCustomer("Akshat Srivastava", "ak@gmail.com", "9876543210", "Dhanbad");
 
-			customerService.registerCustomer("Priya Verma", "priya@gmail.com", "9876543211", "Indore");
+			customerService.registerCustomer("Annu ", "an@gmail.com", "9876543211", "Mumabi");
 
 			System.out.println("\nSample data loaded successfully.");
 
@@ -112,7 +111,7 @@ public class EcommerceApplication
 		catch (InvalidQuantityException e)
 		{
 
-			System.out.println("Sample data error: " + e.getMessage());
+			System.err.println("Sample data error: " + e.getMessage());
 		}
 	}
 
@@ -516,21 +515,34 @@ public class EcommerceApplication
 			String email = scanner.nextLine();
 
 			System.out.print("Enter Mobile: ");
-			String mobile = scanner.nextLine();
+			String mobile;
+
+			while (true)
+			{
+				mobile = scanner.nextLine().trim();
+
+				if (mobile.matches("[0-9]{10}"))
+				{
+					break;
+				}
+
+				System.err.println("Invalid mobile number! Please enter exactly 10 digits.");
+				System.out.print("Enter Mobile again: ");
+			}
 
 			System.out.print("Enter Address: ");
 			String address = scanner.nextLine();
 
 			Customer customer = customerService.registerCustomer(name, email, mobile, address);
 
-			System.out.println("\nRegistration successful!");
+			System.out.println("Customer registered successfully!");
 			System.out.println("Your Customer ID: " + customer.getCustomerId());
 
 		}
 		catch (Exception e)
 		{
 
-			System.out.println("Registration error: " + e.getMessage());
+			System.err.println("Registration error: " + e.getMessage());
 		}
 	}
 
@@ -560,7 +572,7 @@ public class EcommerceApplication
 		catch (Exception e)
 		{
 
-			System.out.println("Login error: " + e.getMessage());
+			System.err.println("Login error: " + e.getMessage());
 		}
 	}
 

@@ -35,9 +35,14 @@ public class CustomerService
 			throw new IllegalArgumentException("Customer email cannot be empty.");
 		}
 
-		if (mobile == null || mobile.trim().isEmpty())
+		// if (mobile == null || mobile.trim().isEmpty())
+		// {
+		// throw new IllegalArgumentException("Customer mobile cannot be empty.");
+		// }
+
+		if (mobile == null || !mobile.matches("[0-9]{10}") || mobile.trim().isEmpty())
 		{
-			throw new IllegalArgumentException("Customer mobile cannot be empty.");
+			throw new IllegalArgumentException("Mobile number must be exactly 10 digits.");
 		}
 
 		if (address == null || address.trim().isEmpty())
