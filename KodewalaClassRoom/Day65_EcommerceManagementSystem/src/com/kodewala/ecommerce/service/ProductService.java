@@ -1,3 +1,4 @@
+
 package com.kodewala.ecommerce.service;
 
 import java.util.ArrayList;
@@ -26,6 +27,7 @@ public class ProductService
 	// Generates product ID using product name
 	private String generateProductId(String productName)
 	{
+
 		String cleanName = productName.trim().replaceAll("\\s+", "");
 
 		String prefix = cleanName.substring(0, Math.min(3, cleanName.length())).toUpperCase();
@@ -37,6 +39,7 @@ public class ProductService
 	public Product addProduct(String productName, String category, double price, int quantity, String brand)
 			throws InvalidQuantityException
 	{
+
 		if (productName == null || productName.trim().isEmpty())
 		{
 			throw new IllegalArgumentException("Product name cannot be empty.");
@@ -62,21 +65,19 @@ public class ProductService
 			throw new InvalidQuantityException("Product quantity must be greater than zero.");
 		}
 
-		// Checks duplicate product
-		// Same Name + Brand + Category → Duplicate error.
-		// Same Name + Different Brand → Allowed.
-		// Different Name + Same Brand → Allowed.
-
-		if (productRepository.findByNameAndBrandAndCategory(productName, brand, category) != null)
+		// Checks duplicate product using HashSet
+		if (productRepository.isDuplicateProduct(productName, brand, category))
 		{
+
 			throw new IllegalArgumentException("This product already exists.");
 		}
 
 		// Generates unique product ID
 		String productId = generateProductId(productName);
 
-		Product product = new Product(productId, productName, category, price, quantity, brand);
+		Product product = new Product(productId, productName.trim(), category.trim(), price, quantity, brand.trim());
 
+		// Saves product and updates HashMap indexes
 		productRepository.addProduct(product);
 
 		return product;
@@ -88,9 +89,10 @@ public class ProductService
 		return productRepository.getAllProducts();
 	}
 
-	// Searches product by ID
+	// Searches product by ID using HashMap
 	public Product searchProductById(String productId) throws ProductNotFoundException
 	{
+
 		Product product = productRepository.findById(productId);
 
 		if (product == null)
@@ -101,51 +103,34 @@ public class ProductService
 		return product;
 	}
 
-	// Searches products by name
+	// Searches products by exact name using HashMap
 	public List<Product> searchProductByName(String productName)
 	{
-		List<Product> matchedProducts = new ArrayList<>();
 
 		if (productName == null || productName.trim().isEmpty())
 		{
-			return matchedProducts;
+			return new ArrayList<>();
 		}
 
-		for (Product product : productRepository.getAllProducts())
-		{
-			if (product.getProductName().toLowerCase().contains(productName.trim().toLowerCase()))
-			{
-				matchedProducts.add(product);
-			}
-		}
-
-		return matchedProducts;
+		return productRepository.findByName(productName);
 	}
 
-	// Searches products by category
+	// Searches products by exact category using HashMap
 	public List<Product> searchProductByCategory(String category)
 	{
-		List<Product> matchedProducts = new ArrayList<>();
 
 		if (category == null || category.trim().isEmpty())
 		{
-			return matchedProducts;
+			return new ArrayList<>();
 		}
 
-		for (Product product : productRepository.getAllProducts())
-		{
-			if (product.getCategory().equalsIgnoreCase(category.trim()))
-			{
-				matchedProducts.add(product);
-			}
-		}
-
-		return matchedProducts;
+		return productRepository.findByCategory(category);
 	}
 
 	// Updates product price
 	public void updateProductPrice(String productId, double newPrice) throws ProductNotFoundException
 	{
+
 		if (newPrice <= 0)
 		{
 			throw new IllegalArgumentException("Product price must be greater than zero.");
@@ -159,6 +144,7 @@ public class ProductService
 	public void updateProductQuantity(String productId, int newQuantity)
 			throws ProductNotFoundException, InvalidQuantityException
 	{
+
 		if (newQuantity < 0)
 		{
 			throw new InvalidQuantityException("Product quantity cannot be negative.");
@@ -168,10 +154,12 @@ public class ProductService
 		product.setQuantity(newQuantity);
 	}
 
-	// Deletes a product
+	// Deletes a product and updates HashMap indexes
 	public void deleteProduct(String productId) throws ProductNotFoundException
 	{
+
 		Product product = searchProductById(productId);
+
 		productRepository.deleteProduct(product.getProductId());
 	}
 }

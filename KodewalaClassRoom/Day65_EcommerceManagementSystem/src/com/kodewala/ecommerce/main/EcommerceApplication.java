@@ -105,7 +105,7 @@ public class EcommerceApplication
 
 			customerService.registerCustomer("Annu ", "an@gmail.com", "9876543211", "Mumabi");
 
-			System.out.println("\nSample data loaded successfully.");
+//			System.out.println("\nSample data loaded successfully.");
 
 		}
 		catch (InvalidQuantityException e)
