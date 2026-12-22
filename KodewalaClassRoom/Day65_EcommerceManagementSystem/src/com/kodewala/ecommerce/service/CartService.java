@@ -3,6 +3,7 @@ package com.kodewala.ecommerce.service;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import com.kodewala.ecommerce.exception.InsufficientStockException;
@@ -13,9 +14,8 @@ import com.kodewala.ecommerce.model.Product;
 
 public class CartService
 {
-
-	// Stores separate cart items for each customer
-	private final Map<Integer, List<CartItem>> carts = new HashMap<>();
+	// Stores separate product maps for each customer
+	private final Map<Integer, Map<String, CartItem>> carts = new HashMap<>();
 
 	// Used to find products and check stock
 	private final ProductService productService;
@@ -23,6 +23,11 @@ public class CartService
 	// Initializes ProductService
 	public CartService(ProductService productService)
 		{
+			if (productService == null)
+			{
+				throw new IllegalArgumentException("ProductService cannot be null.");
+			}
+
 			this.productService = productService;
 		}
 
@@ -30,41 +35,55 @@ public class CartService
 	public void addToCart(int customerId, String productId, int quantity)
 			throws ProductNotFoundException, InvalidQuantityException, InsufficientStockException
 	{
+		if (customerId <= 0)
+		{
+			throw new IllegalArgumentException("Invalid Customer ID.");
+		}
 
 		if (quantity <= 0)
 		{
 			throw new InvalidQuantityException("Quantity must be greater than zero.");
 		}
 
+		if (productId == null || productId.trim().isEmpty())
+		{
+			throw new IllegalArgumentException("Product ID cannot be empty.");
+		}
+
 		Product product = productService.searchProductById(productId.trim());
 
-		List<CartItem> cartItems = carts.get(customerId);
+		String key = normalizeProductId(product.getProductId());
 
-		if (cartItems == null)
-		{
-			cartItems = new ArrayList<>();
-			carts.put(customerId, cartItems);
-		}
+		Map<String, CartItem> cartItems = carts.get(customerId);
 
-		CartItem existingItem = findCartItem(cartItems, productId);
-
+		CartItem existingItem = null;
 		int currentQuantity = 0;
 
-		if (existingItem != null)
+		if (cartItems != null)
 		{
-			currentQuantity = existingItem.getQuantity();
+			existingItem = cartItems.get(key);
+
+			if (existingItem != null)
+			{
+				currentQuantity = existingItem.getQuantity();
+			}
 		}
 
-		int totalQuantity = currentQuantity + quantity;
+		// Checks available stock before updating the cart
+		int availableStock = product.getQuantity() - currentQuantity;
 
-		if (totalQuantity > product.getQuantity())
+		if (quantity > availableStock)
 		{
-			throw new InsufficientStockException("Available stock is only " + product.getQuantity());
+			throw new InsufficientStockException(
+					"Available stock is only " + availableStock + " for " + product.getProductName() + "."
+			);
 		}
 
 		if (existingItem != null)
 		{
-			existingItem.setQuantity(totalQuantity);
+			existingItem.setPrice(product.getPrice());
+
+			existingItem.setQuantity(currentQuantity + quantity);
 		}
 		else
 		{
@@ -72,71 +91,79 @@ public class CartService
 					product.getProductId(), product.getProductName(), product.getPrice(), quantity
 			);
 
-			cartItems.add(cartItem);
-		}
-	}
-
-	// Finds a product inside the customer's cart
-	private CartItem findCartItem(List<CartItem> cartItems, String productId)
-	{
-
-		for (CartItem item : cartItems)
-		{
-			if (item.getProductId().equalsIgnoreCase(productId))
+			if (cartItems == null)
 			{
-				return item;
+				cartItems = new HashMap<>();
+				carts.put(customerId, cartItems);
 			}
-		}
 
-		return null;
+			cartItems.put(key, cartItem);
+		}
 	}
 
 	// Removes a product from the customer's cart
 	public void removeFromCart(int customerId, String productId)
 	{
+		Map<String, CartItem> cartItems = carts.get(customerId);
 
-		List<CartItem> cartItems = carts.get(customerId);
-
-		if (cartItems == null)
+		if (cartItems == null || cartItems.isEmpty())
 		{
 			throw new IllegalArgumentException("Cart is empty.");
 		}
 
-		CartItem cartItem = findCartItem(cartItems, productId);
+		if (productId == null || productId.trim().isEmpty())
+		{
+			throw new IllegalArgumentException("Product ID cannot be empty.");
+		}
 
-		if (cartItem == null)
+		String key = normalizeProductId(productId);
+
+		CartItem removedItem = cartItems.remove(key);
+
+		if (removedItem == null)
 		{
 			throw new IllegalArgumentException("Product not found in cart: " + productId);
 		}
 
-		cartItems.remove(cartItem);
+		if (cartItems.isEmpty())
+		{
+			carts.remove(customerId);
+		}
 	}
 
 	// Increases product quantity by one
 	public void increaseQuantity(int customerId, String productId)
 			throws ProductNotFoundException, InsufficientStockException
 	{
+		Map<String, CartItem> cartItems = carts.get(customerId);
 
-		List<CartItem> cartItems = carts.get(customerId);
-
-		if (cartItems == null)
+		if (cartItems == null || cartItems.isEmpty())
 		{
 			throw new IllegalArgumentException("Cart is empty.");
 		}
 
-		CartItem cartItem = findCartItem(cartItems, productId);
+		if (productId == null || productId.trim().isEmpty())
+		{
+			throw new IllegalArgumentException("Product ID cannot be empty.");
+		}
+
+		String key = normalizeProductId(productId);
+
+		CartItem cartItem = cartItems.get(key);
 
 		if (cartItem == null)
 		{
 			throw new IllegalArgumentException("Product not found in cart: " + productId);
 		}
 
-		Product product = productService.searchProductById(productId);
+		Product product = productService.searchProductById(productId.trim());
 
-		if (cartItem.getQuantity() + 1 > product.getQuantity())
+		if (cartItem.getQuantity() >= product.getQuantity())
 		{
-			throw new InsufficientStockException("No more stock available for " + product.getProductName());
+			throw new InsufficientStockException("No more stock available for " + product.getProductName() + ".");
 		}
+
+		cartItem.setPrice(product.getPrice());
 
 		cartItem.setQuantity(cartItem.getQuantity() + 1);
 	}
@@ -144,15 +171,21 @@ public class CartService
 	// Decreases product quantity by one
 	public void decreaseQuantity(int customerId, String productId)
 	{
+		Map<String, CartItem> cartItems = carts.get(customerId);
 
-		List<CartItem> cartItems = carts.get(customerId);
-
-		if (cartItems == null)
+		if (cartItems == null || cartItems.isEmpty())
 		{
 			throw new IllegalArgumentException("Cart is empty.");
 		}
 
-		CartItem cartItem = findCartItem(cartItems, productId);
+		if (productId == null || productId.trim().isEmpty())
+		{
+			throw new IllegalArgumentException("Product ID cannot be empty.");
+		}
+
+		String key = normalizeProductId(productId);
+
+		CartItem cartItem = cartItems.get(key);
 
 		if (cartItem == null)
 		{
@@ -161,7 +194,12 @@ public class CartService
 
 		if (cartItem.getQuantity() == 1)
 		{
-			cartItems.remove(cartItem);
+			cartItems.remove(key);
+
+			if (cartItems.isEmpty())
+			{
+				carts.remove(customerId);
+			}
 		}
 		else
 		{
@@ -169,34 +207,47 @@ public class CartService
 		}
 	}
 
-	// Returns all items in the customer's cart
-	public List<CartItem> viewCart(int customerId)
+	// Updates cart prices with current product prices
+	private void synchronizeCartPrices(Map<String, CartItem> cartItems) throws ProductNotFoundException
 	{
+		for (CartItem item : cartItems.values())
+		{
+			Product product = productService.searchProductById(item.getProductId());
 
-		List<CartItem> cartItems = carts.get(customerId);
+			item.setPrice(product.getPrice());
+		}
+	}
 
-		if (cartItems == null)
+	// Returns all items in the customer's cart
+	public List<CartItem> viewCart(int customerId) throws ProductNotFoundException
+	{
+		Map<String, CartItem> cartItems = carts.get(customerId);
+
+		if (cartItems == null || cartItems.isEmpty())
 		{
 			return new ArrayList<>();
 		}
 
-		return new ArrayList<>(cartItems);
+		synchronizeCartPrices(cartItems);
+
+		return new ArrayList<>(cartItems.values());
 	}
 
 	// Calculates the total cart amount
-	public double calculateCartTotal(int customerId)
+	public double calculateCartTotal(int customerId) throws ProductNotFoundException
 	{
+		Map<String, CartItem> cartItems = carts.get(customerId);
+
+		if (cartItems == null || cartItems.isEmpty())
+		{
+			return 0;
+		}
+
+		synchronizeCartPrices(cartItems);
 
 		double total = 0;
 
-		List<CartItem> cartItems = carts.get(customerId);
-
-		if (cartItems == null)
-		{
-			return total;
-		}
-
-		for (CartItem item : cartItems)
+		for (CartItem item : cartItems.values())
 		{
 			total += item.calculateTotalPrice();
 		}
@@ -208,5 +259,11 @@ public class CartService
 	public void clearCart(int customerId)
 	{
 		carts.remove(customerId);
+	}
+
+	// Normalizes Product ID for consistent lookup
+	private String normalizeProductId(String productId)
+	{
+		return productId.trim().toUpperCase(Locale.ROOT);
 	}
 }

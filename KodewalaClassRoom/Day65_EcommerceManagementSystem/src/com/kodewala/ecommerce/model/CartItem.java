@@ -2,16 +2,29 @@ package com.kodewala.ecommerce.model;
 
 public class CartItem
 {
-
 	// Product details
 	private final String productId;
-	private String productName;
+	private final String productName;
 	private double price;
 	private int quantity;
 
 	// Initializes cart item details
 	public CartItem(String productId, String productName, double price, int quantity)
 		{
+			if (productId == null || productId.trim().isEmpty() || productName == null || productName.trim().isEmpty())
+			{
+				throw new IllegalArgumentException("Product details cannot be empty.");
+			}
+
+			if (Double.isNaN(price) || Double.isInfinite(price) || price <= 0)
+			{
+				throw new IllegalArgumentException("Price must be greater than zero.");
+			}
+
+			if (quantity <= 0)
+			{
+				throw new IllegalArgumentException("Quantity must be greater than zero.");
+			}
 
 			this.productId = productId;
 			this.productName = productName;
@@ -19,49 +32,53 @@ public class CartItem
 			this.quantity = quantity;
 		}
 
-	// Returns the product ID
+	// Returns product ID
 	public String getProductId()
 	{
 		return productId;
 	}
 
-	// Returns the product name
+	// Returns product name
 	public String getProductName()
 	{
 		return productName;
 	}
 
-	// Returns the product price
+	// Returns product price
 	public double getPrice()
 	{
 		return price;
 	}
 
-	// Returns the selected quantity
+	// Returns selected quantity
 	public int getQuantity()
 	{
 		return quantity;
 	}
 
-	// Updates the product name
-	public void setProductName(String productName)
-	{
-		this.productName = productName;
-	}
-
-	// Updates the product price
+	// Updates product price
 	public void setPrice(double price)
 	{
+		if (Double.isNaN(price) || Double.isInfinite(price) || price <= 0)
+		{
+			throw new IllegalArgumentException("Price must be greater than zero.");
+		}
+
 		this.price = price;
 	}
 
-	// Updates the selected quantity
+	// Updates selected quantity
 	public void setQuantity(int quantity)
 	{
+		if (quantity <= 0)
+		{
+			throw new IllegalArgumentException("Quantity must be greater than zero.");
+		}
+
 		this.quantity = quantity;
 	}
 
-	// Calculates the total price of the cart item
+	// Calculates total price
 	public double calculateTotalPrice()
 	{
 		return price * quantity;

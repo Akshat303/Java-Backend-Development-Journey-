@@ -1,12 +1,12 @@
 package com.kodewala.ecommerce.model;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList; // Cart items ki separate list banane ke liye.
-import java.util.List; //  Multiple CartItem objects ko represent karne ke liye.
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 
 public class Order
 {
-
 	// Order details
 	private final int orderId;
 	private final int customerId;
@@ -15,8 +15,7 @@ public class Order
 	private OrderStatus orderStatus;
 	private final LocalDateTime orderDate;
 
-	// Available order status
-	// enum is used when a variable should have only a fixed set of allowed values.
+	// Available order statuses
 	public enum OrderStatus
 		{
 		PLACED, CONFIRMED, SHIPPED, DELIVERED, CANCELLED
@@ -25,75 +24,118 @@ public class Order
 	// Initializes order details
 	public Order(int orderId, int customerId, List<CartItem> cartItems, double totalAmount)
 		{
+			if (orderId <= 0)
+			{
+				throw new IllegalArgumentException("Invalid order ID.");
+			}
+
+			if (customerId <= 0)
+			{
+				throw new IllegalArgumentException("Invalid customer ID.");
+			}
+
+			if (cartItems == null || cartItems.isEmpty())
+			{
+				throw new IllegalArgumentException("Order must contain at least one item.");
+			}
+
+			if (!Double.isFinite(totalAmount) || totalAmount <= 0)
+			{
+				throw new IllegalArgumentException("Invalid order amount.");
+			}
+
 			this.orderId = orderId;
 			this.customerId = customerId;
-			this.cartItems = copyCartItems(cartItems); // NullPointerException --> cart->Null
+			this.cartItems = copyCartItems(cartItems);
 			this.totalAmount = totalAmount;
 			this.orderStatus = OrderStatus.PLACED;
 			this.orderDate = LocalDateTime.now();
 		}
 
-	// Creates a separate copy of cart items
+	// Creates separate copies of cart items
 	private static List<CartItem> copyCartItems(List<CartItem> items)
 	{
 		List<CartItem> copiedItems = new ArrayList<>();
-		
+
 		for (CartItem item : items)
 		{
+			if (item == null)
+			{
+				throw new IllegalArgumentException("Cart item cannot be null.");
+			}
+
 			CartItem copiedItem = new CartItem(
-					item.getProductId(), 
-					item.getProductName(), 
-					item.getPrice(), 
-					item.getQuantity()
+					item.getProductId(), item.getProductName(), item.getPrice(), item.getQuantity()
 			);
+
 			copiedItems.add(copiedItem);
 		}
+
 		return copiedItems;
 	}
 
-	// Returns the order ID
 	public int getOrderId()
 	{
 		return orderId;
 	}
 
-	// Returns the customer ID
 	public int getCustomerId()
 	{
 		return customerId;
 	}
 
-	// Returns a copy of order items
+	// Returns a separate copy of order items
 	public List<CartItem> getCartItems()
 	{
 		return copyCartItems(cartItems);
 	}
 
-	// Returns the total order amount
 	public double getTotalAmount()
 	{
 		return totalAmount;
 	}
 
-	// Returns the current order status
 	public OrderStatus getOrderStatus()
 	{
 		return orderStatus;
 	}
 
-	// Returns the order date and time
 	public LocalDateTime getOrderDate()
 	{
 		return orderDate;
 	}
 
-	// Updates the order status
+	// Updates order status
 	public void setOrderStatus(OrderStatus orderStatus)
 	{
-		this.orderStatus = orderStatus;
+		this.orderStatus = Objects.requireNonNull(orderStatus, "Order status cannot be null.");
 	}
 
-	// Returns order details
+	// Compares orders using order ID
+	@Override
+	public boolean equals(Object obj)
+	{
+		if (this == obj)
+		{
+			return true;
+		}
+
+		if (obj == null || getClass() != obj.getClass())
+		{
+			return false;
+		}
+
+		Order other = (Order) obj;
+		return orderId == other.orderId;
+	}
+
+	// Generates hash code using order ID
+	@Override
+	public int hashCode()
+	{
+		return Integer.hashCode(orderId);
+	}
+
 	@Override
 	public String toString()
 	{

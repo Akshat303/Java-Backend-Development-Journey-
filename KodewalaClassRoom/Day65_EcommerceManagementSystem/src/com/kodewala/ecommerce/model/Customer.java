@@ -1,79 +1,85 @@
-
 package com.kodewala.ecommerce.model;
 
 public class Customer
 {
-
 	// Customer details
 	private final int customerId;
 	private String name;
-	private String email;
-	private String mobile;
+	private final String email;
+	private final String mobile;
 	private String address;
 
 	// Initializes customer details
 	public Customer(int customerId, String name, String email, String mobile, String address)
 		{
+			if (customerId <= 0)
+			{
+				throw new IllegalArgumentException("Customer ID must be greater than zero.");
+			}
+
+			if (name == null || name.trim().isEmpty() || email == null || email.trim().isEmpty() || mobile == null
+					|| !mobile.matches("[0-9]{10}") || address == null || address.trim().isEmpty())
+			{
+				throw new IllegalArgumentException("Invalid customer details.");
+			}
 
 			this.customerId = customerId;
-			this.name = name;
-			this.email = email;
-			this.mobile = mobile;
-			this.address = address;
+			this.name = name.trim();
+			this.email = email.trim();
+			this.mobile = mobile.trim();
+			this.address = address.trim();
 		}
 
-	// Returns the customer ID
+	// Returns customer ID
 	public int getCustomerId()
 	{
 		return customerId;
 	}
 
-	// Returns the customer name
+	// Returns customer name
 	public String getName()
 	{
 		return name;
 	}
 
-	// Returns the customer email
+	// Returns customer email
 	public String getEmail()
 	{
 		return email;
 	}
 
-	// Returns the customer mobile number
+	// Returns customer mobile number
 	public String getMobile()
 	{
 		return mobile;
 	}
 
-	// Returns the customer address
+	// Returns customer address
 	public String getAddress()
 	{
 		return address;
 	}
 
-	// Updates the customer name
+	// Updates customer name
 	public void setName(String name)
 	{
-		this.name = name;
+		if (name == null || name.trim().isEmpty())
+		{
+			throw new IllegalArgumentException("Customer name cannot be empty.");
+		}
+
+		this.name = name.trim();
 	}
 
-	// Updates the customer email
-	public void setEmail(String email)
-	{
-		this.email = email;
-	}
-
-	// Updates the customer mobile number
-	public void setMobile(String mobile)
-	{
-		this.mobile = mobile;
-	}
-
-	// Updates the customer address
+	// Updates customer address
 	public void setAddress(String address)
 	{
-		this.address = address;
+		if (address == null || address.trim().isEmpty())
+		{
+			throw new IllegalArgumentException("Customer address cannot be empty.");
+		}
+
+		this.address = address.trim();
 	}
 
 	// Returns customer details
@@ -82,5 +88,31 @@ public class Customer
 	{
 		return "Customer ID: " + customerId + ", Name: " + name + ", Email: " + email + ", Mobile: " + mobile
 				+ ", Address: " + address;
+	}
+
+	// Compares customers using customer ID
+	@Override
+	public boolean equals(Object obj)
+	{
+		if (this == obj)
+		{
+			return true;
+		}
+
+		if (obj == null || getClass() != obj.getClass())
+		{
+			return false;
+		}
+
+		Customer customer = (Customer) obj;
+
+		return customerId == customer.customerId;
+	}
+
+	// Generates hash code using customer ID
+	@Override
+	public int hashCode()
+	{
+		return Integer.hashCode(customerId);
 	}
 }

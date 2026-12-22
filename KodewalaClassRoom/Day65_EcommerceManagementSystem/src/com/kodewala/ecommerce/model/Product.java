@@ -2,18 +2,37 @@ package com.kodewala.ecommerce.model;
 
 public class Product
 {
-
 	// Product attributes
-	private final String productId; // Cannot be changed after initialization.
-	private String productName;
-	private String category;
+	private final String productId;
+	private final String productName;
+	private final String category;
 	private double price;
 	private int quantity;
-	private String brand;
+	private final String brand;
 
 	// Initializes product details
 	public Product(String productId, String productName, String category, double price, int quantity, String brand)
 		{
+			if (productId == null || productId.trim().isEmpty())
+			{
+				throw new IllegalArgumentException("Product ID cannot be empty.");
+			}
+
+			if (productName == null || productName.trim().isEmpty() || category == null || category.trim().isEmpty()
+					|| brand == null || brand.trim().isEmpty())
+			{
+				throw new IllegalArgumentException("Product details cannot be empty.");
+			}
+
+			if (Double.isNaN(price) || Double.isInfinite(price) || price <= 0)
+			{
+				throw new IllegalArgumentException("Price must be greater than zero.");
+			}
+
+			if (quantity < 0)
+			{
+				throw new IllegalArgumentException("Quantity cannot be negative.");
+			}
 
 			this.productId = productId;
 			this.productName = productName;
@@ -23,70 +42,62 @@ public class Product
 			this.brand = brand;
 		}
 
-	// Returns the product ID
+	// Returns product ID
 	public String getProductId()
 	{
 		return productId;
 	}
 
-	// Returns the product name
+	// Returns product name
 	public String getProductName()
 	{
 		return productName;
 	}
 
-	// Returns the product category
+	// Returns product category
 	public String getCategory()
 	{
 		return category;
 	}
 
-	// Returns the product price
+	// Returns product price
 	public double getPrice()
 	{
 		return price;
 	}
 
-	// Returns the available quantity
+	// Returns available quantity
 	public int getQuantity()
 	{
 		return quantity;
 	}
 
-	// Returns the product brand
+	// Returns product brand
 	public String getBrand()
 	{
 		return brand;
 	}
 
-	// Updates the product name
-	public void setProductName(String productName)
-	{
-		this.productName = productName;
-	}
-
-	// Updates the product category
-	public void setCategory(String category)
-	{
-		this.category = category;
-	}
-
-	// Updates the product price
+	// Updates product price
 	public void setPrice(double price)
 	{
+		if (Double.isNaN(price) || Double.isInfinite(price) || price <= 0)
+		{
+			throw new IllegalArgumentException("Price must be greater than zero.");
+		}
+
 		this.price = price;
 	}
 
-	// Updates the available quantity
+	// Updates available quantity
 	public void setQuantity(int quantity)
 	{
-		this.quantity = quantity;
-	}
+		if (quantity < 0)
+		{
+			throw new IllegalArgumentException("Quantity cannot be negative.");
+		}
 
-	// Updates the product brand
-	public void setBrand(String brand)
-	{
-		this.brand = brand;
+		this.quantity = quantity;
 	}
 
 	// Returns product details
@@ -97,10 +108,10 @@ public class Product
 				+ ", Quantity: " + quantity + ", Brand: " + brand;
 	}
 
+	// Compares products using product ID
 	@Override
 	public boolean equals(Object obj)
 	{
-
 		if (this == obj)
 		{
 			return true;
@@ -116,10 +127,10 @@ public class Product
 		return productId.equals(product.productId);
 	}
 
+	// Generates hash code using product ID
 	@Override
 	public int hashCode()
 	{
 		return productId.hashCode();
 	}
-
 }
