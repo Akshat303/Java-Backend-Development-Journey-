@@ -32,4 +32,10 @@ public class Driver
 		);
 	}
 
+	// 2d array --> flatMap -->1d array
+
+	// Map operation is only apply 1d array
+
+	// 3d FM --> 2d (FM) --> 1d
+
 }
